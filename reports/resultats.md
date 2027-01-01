@@ -32,3 +32,33 @@ Test non évalué.
 - Taux de fraude : 3,6 % puis 3,3 %. Il n'explique pas à lui seul la baisse (le rapport AUPRC / taux recule aussi).
 - Analyse complémentaire par semaine, décidée après coup : baisse sur les semaines 1 à 3, puis stabilisation en semaine 4.
 - Limite : une seule période de validation d'environ 31 jours.
+
+## Explications de LightGBM (SHAP, 2 000 transactions par période)
+
+- Entre graines : corrélation de rang (Spearman) 0,94 à 0,97 ; 18 ou 19 variables communes dans le top 20.
+- Entre périodes : corrélation 0,996 à 0,997 ; 19 variables communes sur 20.
+- Variables en tête : C13, TransactionAmt, P_emaildomain, card2, card1.
+
+| Test de suppression (AUPRC, période 2) | Les plus importantes | Au hasard (moyenne de 3 tirages) |
+|---|---|---|
+| Aucune variable retirée | 0,562 | 0,562 |
+| 10 variables retirées | 0,346 | 0,546 |
+| 20 variables retirées | 0,320 | 0,535 |
+| 50 variables retirées | 0,269 | 0,456 |
+
+- Suppression = valeurs remplacées par « manquant », sans réentraînement.
+
+## Explications du MLP (Integrated Gradients, 2 000 transactions par période)
+
+- Entre graines : corrélation de rang 0,74 à 0,81 ; 10 à 15 variables communes dans le top 20.
+- Entre périodes : corrélation 0,99 ; 19 variables communes sur 20.
+- Variables en tête : P_emaildomain, card4, M6, C13, card6.
+- 11 variables communes entre le top 20 du MLP et celui de LightGBM.
+- Écart de complétude (contrôle du calcul) : environ 0,013.
+
+| Test de suppression (AUPRC, période 2) | Les plus importantes | Au hasard (moyenne de 3 tirages) |
+|---|---|---|
+| Aucune variable retirée | 0,437 | 0,437 |
+| 10 variables retirées | 0,284 | 0,429 |
+| 20 variables retirées | 0,270 | 0,413 |
+| 50 variables retirées | 0,285 | 0,377 |
