@@ -31,7 +31,7 @@ X_valid, y_valid = df[features].iloc[a:b], df.isFraud.iloc[a:b].to_numpy()
 
 def train(num_leaves, seed):
     model = lgb.LGBMClassifier(
-        n_estimators=3000, learning_rate=0.03, num_leaves=num_leaves, min_child_samples=100,
+        n_estimators=8000, learning_rate=0.03, num_leaves=num_leaves, min_child_samples=100,
         subsample=0.8, subsample_freq=1, colsample_bytree=0.8, random_state=seed,
         metric="None", verbosity=-1)
     model.fit(X_train, y_train, eval_set=[(X_valid, y_valid)],
